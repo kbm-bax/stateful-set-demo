@@ -1,0 +1,74 @@
+# Example values for production deployment
+# Usage: helm install my-subscriber . -f values-production.yaml
+
+namespace: production
+
+statefulset:
+  name: rabbitmq-subscriber-prod
+  replicas: 5  # More replicas for production
+
+image:
+  repository: my-registry.example.com/rabbitmq-subscriber
+  tag: v1.0.0
+  pullPolicy: IfNotPresent
+
+rabbitmq:
+  host: rabbitmq-prod.company.com
+  port: 5672
+  
+  # Use strong credentials in production
+  username: prod-user
+  password: "changeme-to-secure-password"
+  
+  managementHost: rabbitmq-prod-mgmt.company.com
+  managementPort: 15672
+
+# Production-grade resources
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "200m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"
+
+service:
+  name: rabbitmq-subscriber
+  type: ClusterIP
+  port: 5672
+
+pod:
+  restartPolicy: Always
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    fsReadOnlyRootFilesystem: true
+
+# Aggressive health checks for production
+probes:
+  startup:
+    enabled: true
+    failureThreshold: 5
+    periodSeconds: 5
+    initialDelaySeconds: 10
+  liveness:
+    enabled: true
+    failureThreshold: 2
+    periodSeconds: 20
+    initialDelaySeconds: 30
+  readiness:
+    enabled: true
+    failureThreshold: 2
+    periodSeconds: 15
+    initialDelaySeconds: 15
+
+# Add production labels and annotations
+labels:
+  app: statefulset-demo
+  environment: production
+  team: data-platform
+
+annotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/port: "8000"
+  slack.notify: "data-alerts"

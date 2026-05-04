@@ -1,0 +1,52 @@
+{{- if .Values.dashboard.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dashboard
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: dashboard
+    chart: {{ .Chart.Name }}-{{ .Chart.Version }}
+    release: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.dashboard.replicas }}
+  selector:
+    matchLabels:
+      app: dashboard
+  template:
+    metadata:
+      labels:
+        app: dashboard
+        release: {{ .Release.Name }}
+    spec:
+      containers:
+      - name: dashboard
+        image: "{{ .Values.dashboard.image.repository }}:{{ .Values.dashboard.image.tag }}"
+        imagePullPolicy: {{ .Values.dashboard.image.pullPolicy }}
+        ports:
+        - containerPort: 5000
+        env:
+        - name: RabbitMq__ManagementUrl
+          value: "{{ .Values.rabbitmq.managementScheme }}://{{ .Values.rabbitmq.managementHost }}:{{ .Values.rabbitmq.managementPort }}{{ .Values.rabbitmq.managementPathPrefix }}"
+        - name: RabbitMq__Username
+          value: {{ .Values.rabbitmq.username }}
+        - name: RabbitMq__Password
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.statefulset.name }}-rabbitmq-secret
+              key: password
+        resources:
+          {{- toYaml .Values.dashboard.resources | nindent 12 }}
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+{{- end }}

@@ -1,0 +1,22 @@
+{{- if .Values.dashboard.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: dashboard
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: dashboard
+    chart: {{ .Chart.Name }}-{{ .Chart.Version }}
+    release: {{ .Release.Name }}
+spec:
+  type: {{ .Values.dashboard.service.type }}
+  selector:
+    app: dashboard
+  ports:
+  - port: {{ .Values.dashboard.service.port }}
+    targetPort: 5000
+    {{- if .Values.dashboard.service.nodePort }}
+    nodePort: {{ .Values.dashboard.service.nodePort }}
+    {{- end }}
+    name: http
+{{- end }}

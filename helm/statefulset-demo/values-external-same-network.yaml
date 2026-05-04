@@ -1,0 +1,60 @@
+# Example values for external RabbitMQ broker (same network)
+# Usage: helm install my-subscriber . -f values-external-same-network.yaml
+
+namespace: default
+
+statefulset:
+  name: rabbitmq-subscriber
+  replicas: 3
+
+image:
+  repository: rabbitmq-subscriber
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Configure for external RabbitMQ on your network
+rabbitmq:
+  # Update these values to match your RabbitMQ installation
+  host: 192.168.1.100  # Change to your RabbitMQ host IP or hostname
+  port: 5672
+  
+  username: guest
+  password: guest
+  
+  # Management API for queue initialization
+  managementHost: 192.168.1.100  # Same as host if on same network
+  managementPort: 15672
+
+resources:
+  requests:
+    memory: "128Mi"
+    cpu: "100m"
+  limits:
+    memory: "256Mi"
+    cpu: "200m"
+
+service:
+  name: rabbitmq-subscriber
+  type: ClusterIP
+  port: 5672
+
+pod:
+  restartPolicy: Always
+  securityContext: {}
+
+probes:
+  startup:
+    enabled: true
+    failureThreshold: 10
+    periodSeconds: 5
+    initialDelaySeconds: 5
+  liveness:
+    enabled: true
+    failureThreshold: 3
+    periodSeconds: 30
+    initialDelaySeconds: 30
+  readiness:
+    enabled: true
+    failureThreshold: 3
+    periodSeconds: 10
+    initialDelaySeconds: 10

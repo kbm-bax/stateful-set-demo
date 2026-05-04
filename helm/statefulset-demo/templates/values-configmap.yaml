@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.statefulset.name }}-values
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: {{ .Values.statefulset.name }}
+    chart: {{ .Chart.Name }}-{{ .Chart.Version }}
+    release: {{ .Release.Name }}
+data:
+  values.yaml: |
+{{ .Values | toYaml | indent 4 }}

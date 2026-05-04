@@ -1,0 +1,16 @@
+apiVersion: v2
+name: statefulset-demo
+description: A Helm chart for StatefulSet with RabbitMQ subscriber
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - statefulset
+  - rabbitmq
+  - subscriber
+home: https://github.com/example/statefulset-demo
+sources:
+  - https://github.com/example/statefulset-demo
+maintainers:
+  - name: Demo Author
+    email: author@example.com

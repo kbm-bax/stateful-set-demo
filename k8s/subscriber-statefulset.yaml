@@ -1,0 +1,77 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: subscriber
+  namespace: rabbitmq-demo
+spec:
+  clusterIP: None  # Headless service for StatefulSet
+  selector:
+    app: subscriber
+  ports:
+  - port: 5672
+    targetPort: 5672
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: subscriber
+  namespace: rabbitmq-demo
+spec:
+  serviceName: subscriber
+  replicas: 3
+  selector:
+    matchLabels:
+      app: subscriber
+  template:
+    metadata:
+      labels:
+        app: subscriber
+    spec:
+      # Use hostname as the pod name (which is the default for StatefulSets)
+      hostname: subscriber
+      subdomain: subscriber
+      
+      containers:
+      - name: subscriber
+        # Replace with your image repository
+        image: rabbitmq-subscriber:latest
+        imagePullPolicy: IfNotPresent
+        
+        # The pod hostname will be automatically set to subscriber-0, subscriber-1, etc.
+        # Pass it as HOSTNAME environment variable
+        env:
+        - name: HOSTNAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: RABBITMQ_HOST
+          value: rabbitmq.rabbitmq-demo.svc.cluster.local
+        
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        
+        # Allow the subscriber time to connect to RabbitMQ
+        startupProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - test -n "$HOSTNAME"
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          failureThreshold: 10
+        
+        # Simple liveness check (process running)
+        livenessProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - ps aux | grep -v grep | grep subscriber.py
+          initialDelaySeconds: 30
+          periodSeconds: 30

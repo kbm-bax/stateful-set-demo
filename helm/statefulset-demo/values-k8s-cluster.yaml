@@ -1,0 +1,59 @@
+# Example values for Kubernetes in-cluster RabbitMQ
+# Usage: helm install my-subscriber . -f values-k8s-cluster.yaml
+
+namespace: default
+
+statefulset:
+  name: rabbitmq-subscriber
+  replicas: 3
+
+image:
+  repository: rabbitmq-subscriber
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# For RabbitMQ running in Kubernetes (e.g., via Helm chart)
+rabbitmq:
+  # Kubernetes service DNS names
+  host: rabbitmq.default.svc.cluster.local
+  port: 5672
+  
+  username: guest
+  password: guest
+  
+  # Management API
+  managementHost: rabbitmq.default.svc.cluster.local
+  managementPort: 15672
+
+resources:
+  requests:
+    memory: "128Mi"
+    cpu: "100m"
+  limits:
+    memory: "256Mi"
+    cpu: "200m"
+
+service:
+  name: rabbitmq-subscriber
+  type: ClusterIP
+  port: 5672
+
+pod:
+  restartPolicy: Always
+
+probes:
+  startup:
+    enabled: true
+    failureThreshold: 10
+    periodSeconds: 5
+    initialDelaySeconds: 5
+  liveness:
+    enabled: true
+    failureThreshold: 3
+    periodSeconds: 30
+    initialDelaySeconds: 30
+  readiness:
+    enabled: true
+    failureThreshold: 3
+    periodSeconds: 10
+    initialDelaySeconds: 10

@@ -1,0 +1,107 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"   # AMQP port
+      - "15672:15672" # Management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: rabbitmq-diagnostics ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - demo-network
+
+  # Build .NET subscriber image
+  subscriber-build:
+    build: .
+    image: rabbitmq-subscriber:latest
+    networks:
+      - demo-network
+
+  # Subscriber 0
+  subscriber-0:
+    image: rabbitmq-subscriber:latest
+    container_name: subscriber-0
+    environment:
+      HOSTNAME: subscriber-0
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: guest
+      RABBITMQ_PASSWORD: guest
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      subscriber-build:
+        condition: service_completed_successfully
+    networks:
+      - demo-network
+    restart: unless-stopped
+
+  # Subscriber 1
+  subscriber-1:
+    image: rabbitmq-subscriber:latest
+    container_name: subscriber-1
+    environment:
+      HOSTNAME: subscriber-1
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: guest
+      RABBITMQ_PASSWORD: guest
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      subscriber-build:
+        condition: service_completed_successfully
+    networks:
+      - demo-network
+    restart: unless-stopped
+
+  # Subscriber 2
+  subscriber-2:
+    image: rabbitmq-subscriber:latest
+    container_name: subscriber-2
+    environment:
+      HOSTNAME: subscriber-2
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: guest
+      RABBITMQ_PASSWORD: guest
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      subscriber-build:
+        condition: service_completed_successfully
+    networks:
+      - demo-network
+    restart: unless-stopped
+
+  # Dashboard — queue health monitoring UI + API
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard-api/Dockerfile
+    image: queue-health-dashboard:latest
+    container_name: dashboard
+    ports:
+      - "5000:5000"
+    environment:
+      RabbitMq__ManagementUrl: http://rabbitmq:15672
+      RabbitMq__Username: guest
+      RabbitMq__Password: guest
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - demo-network
+    restart: unless-stopped
+
+networks:
+  demo-network:
+    driver: bridge

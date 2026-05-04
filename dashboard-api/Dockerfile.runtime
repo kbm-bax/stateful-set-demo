@@ -1,0 +1,8 @@
+# Runtime-only image — artifacts pre-built on host
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+COPY publish/ .
+COPY wwwroot/ ./wwwroot/
+ENV ASPNETCORE_URLS=http://+:5000
+EXPOSE 5000
+ENTRYPOINT ["dotnet", "dashboard-api.dll"]
