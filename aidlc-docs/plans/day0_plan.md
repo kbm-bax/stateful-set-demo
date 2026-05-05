@@ -437,3 +437,313 @@ Pick one that's relevant to the team's domain:
 3. **AI is a power tool, not autopilot.** A power drill doesn't replace the carpenter — it makes the carpenter more effective. Same discipline, better tools.
 4. **It's okay to be skeptical.** Healthy skepticism of AI output is a feature, not a bug. Channel it into rigorous review.
 5. **Learning is a first-class outcome.** When AI proposes a design pattern you haven't seen, that's a learning moment. Pause and understand it.
+
+---
+
+## Facilitation Tips & Anti-Patterns
+
+### Do's
+- **Set psychological safety early.** Open with: "There are no stupid questions. We are all learning this together."
+- **Normalize failure.** When AI produces bad output, celebrate it — "This is exactly why we have gates."
+- **Let silence happen.** After asking the Mob for feedback, wait 10 seconds. Don't fill the silence.
+- **Rotate Navigator in Block 7.** Even if the first Navigator is doing great, rotation builds shared ownership.
+- **Timebox ruthlessly.** Day 0 is about breadth, not depth. If a discussion goes deep, park it with: "Great topic — let's capture it and revisit on Day 1."
+- **Use a parking lot.** Keep a visible list of questions/topics that arise but are out of scope for the current block.
+- **Make it tangible.** Every block should end with something the team produced or experienced, not just heard about.
+
+### Don'ts (Anti-Patterns)
+- **Don't let one person dominate.** If a senior engineer keeps jumping in, gently redirect: "Let's hear from someone who hasn't navigated yet."
+- **Don't skip the debrief.** The 5-minute debrief after each exercise is where learning crystallizes. Never cut it for time.
+- **Don't over-polish demos.** If the AI generates bad code during a demo, that's a teaching moment. Don't pre-script everything.
+- **Don't argue about tools.** "Copilot vs. Cursor vs. Continue" debates are not productive on Day 0. Standardize tooling before Day 0.
+- **Don't conflate AI-DLC with "AI replacing developers."** If this narrative emerges, address it immediately and directly.
+- **Don't skip Block 5 (QMS).** Teams sometimes want to skip compliance topics. This block is what makes AI-DLC enterprise-ready, not just a tech demo.
+- **Don't rush Block 3 (Prerogatives).** This is the philosophical foundation. If the team doesn't internalize these prerogatives, everything else is just tooling.
+
+---
+
+## Timing Buffer & Schedule Adjustments
+
+### Recommended Schedule with Breaks
+
+| Time | Block | Notes |
+|------|-------|-------|
+| 9:00 – 10:00 | Block 1: AI-Assisted Dev Tools | |
+| 10:00 – 10:15 | **Break** | |
+| 10:15 – 11:00 | Block 2: Mob Programming | |
+| 11:00 – 11:45 | Block 3: Paradigm Shifts & Prerogatives | |
+| 11:45 – 12:00 | **Break** | |
+| 12:00 – 12:45 | Block 4: Skills, Agents & Open Spec | |
+| 12:45 – 13:30 | **Lunch** | |
+| 13:30 – 14:15 | Block 5: QMS & Software Safety | |
+| 14:15 – 15:00 | Block 6: AI-DLC Framework | |
+| 15:00 – 15:15 | **Break** | |
+| 15:15 – 16:45 | Block 7: Hands-on Full AI-DLC Session | |
+| 16:45 – 17:15 | Block 8: Retrospective & Next Steps | |
+
+### If Running Over Time
+- **Cut first:** Extended Q&A in Blocks 4 and 6 — these can become follow-up reading
+- **Shorten second:** Block 7 from 90 min to 60 min — do Inception only, defer Construction to Day 1
+- **Never cut:** Block 3 (Prerogatives), Block 8 (Retrospective)
+
+### If Running Under Time
+- **Extend Block 7** — add a second bolt or rotate Navigator more frequently
+- **Add a "Stump the AI" round** — team members try to get the AI to produce obviously wrong output (security flaws, logic errors) to build skepticism muscles
+- **Start Day 1 planning** — identify the real feature the team will tackle first
+
+---
+
+## Appendix A: Prompt Library for Day 0 Exercises
+
+### Block 1 — Vibe Coding Exercises
+
+**Beginner Prompts:**
+```
+Create a C# class called UptimeService that returns the system uptime 
+as a TimeSpan. Include a method GetFormattedUptime() that returns a 
+human-readable string like "3 days, 4 hours, 12 minutes".
+```
+
+```
+Write a TypeScript function called validateEmail that takes a string 
+and returns { valid: boolean, reason?: string }. Handle edge cases 
+like missing @, double dots, and spaces.
+```
+
+```
+Create a React component called SortableTable that accepts an array 
+of objects and renders a table with clickable column headers for sorting. 
+Support ascending and descending sort.
+```
+
+**Intermediate Prompts (if team is advanced):**
+```
+Create a C# middleware for ASP.NET Core that implements rate limiting 
+using a sliding window algorithm. Support configurable window size 
+and max requests. Return 429 Too Many Requests when the limit is exceeded.
+```
+
+```
+Write a TypeScript hook called usePolling that takes a fetch function 
+and an interval. It should return { data, error, isLoading, stop, start }. 
+Handle cleanup on unmount and support pausing/resuming.
+```
+
+### Block 2 — Mob Session Exercise
+
+**Navigator Script (Guide):**
+```
+Step 1: "Create a function called filterQueuesByDepth that takes 
+a list of QueueInfo objects and a threshold number."
+
+Step 2: "Add input validation — threshold must be positive, 
+list must not be null."
+
+Step 3: "Return the queues where messageCount exceeds the threshold, 
+sorted by messageCount descending."
+
+Step 4: "Add XML doc comments and write 3 unit tests covering: 
+empty list, no matches, multiple matches."
+```
+
+### Block 7 — Full AI-DLC Session
+
+**Option A Inception Prompt:**
+```
+I want to build a health check summary endpoint for our dashboard API. 
+The endpoint should aggregate health status from RabbitMQ, 
+the subscriber pods, and the API itself. It should return a JSON response 
+with overall status (healthy/degraded/unhealthy), individual component 
+statuses, and timestamps. This will be consumed by the dashboard UI 
+and by Kubernetes liveness/readiness probes.
+```
+
+**Option B Inception Prompt:**
+```
+I want to add queue depth alerting to our RabbitMQ monitoring dashboard. 
+Users should be able to configure depth thresholds per queue. 
+When a queue exceeds its threshold, the dashboard should show a visual 
+alert and the API should expose this in a dedicated endpoint. 
+Thresholds should be persisted (not lost on restart). 
+We also need a way to acknowledge alerts to prevent alert fatigue.
+```
+
+---
+
+## Appendix B: Extended FAQ
+
+### Process Questions
+
+**Q: How long does a typical AI-DLC Inception take for a real feature?**
+A: For a well-scoped feature (1-2 sprint's worth of work), Inception typically takes 2-4 hours with the full Mob. For larger features, break into multiple Inception sessions, each focused on a subset of units.
+
+**Q: What if the team disagrees with the AI's design proposal?**
+A: That's exactly what gates are for. The Navigator directs the AI to revise: "We disagree with using a NoSQL database for this. Propose an alternative using our existing PostgreSQL instance, and explain the trade-offs." The AI iterates until the Mob approves.
+
+**Q: Can we use AI-DLC for bug fixes, or only new features?**
+A: AI-DLC works for any non-trivial work. For bug fixes, Inception is lighter (intent = root cause analysis + fix strategy), but Construction follows the same bolt-by-bolt pattern with gates.
+
+**Q: How do we handle AI-DLC across multiple teams?**
+A: Each team runs their own AI-DLC sessions. Cross-team coordination happens at the unit decomposition level — if a feature spans teams, decompose so that each team owns complete units with well-defined integration contracts.
+
+**Q: What if the AI generates code in a language or framework we don't use?**
+A: This happens. The copilot-instructions.md and Skills should specify your tech stack explicitly. If the AI still drifts, the Navigator corrects: "We use C# with .NET 8, not Java. Regenerate using our stack." This is why review gates exist.
+
+### Technical Questions
+
+**Q: Does AI-DLC require GitHub Copilot specifically?**
+A: No. AI-DLC is tooling-agnostic. The methodology works with any AI coding assistant that supports chat-based interaction and ideally agent mode (autonomous execution). Copilot, Cursor, Continue, Cline — all work. The key is the process, not the tool.
+
+**Q: How do we handle sensitive code that can't be sent to cloud AI?**
+A: Options: (1) Use locally-hosted models via Continue + Ollama/vLLM. (2) Use GitHub Copilot for Business with data privacy guarantees. (3) For classified/regulated code, establish a data classification policy that defines which code can use which AI tools. AI-DLC's gate model helps here — gates can include a "data classification check."
+
+**Q: What about AI hallucinations in generated tests?**
+A: This is a real risk. AI often generates tests that test the implementation rather than the requirement. The Mob must verify: "Does this test actually validate the acceptance criteria, or does it just exercise the code the AI wrote?" Focus on behavioral tests tied to user stories.
+
+**Q: Can we use AI-DLC for infrastructure/DevOps work?**
+A: Yes. Deployment is a first-class unit in AI-DLC. Infrastructure-as-code (Helm charts, Terraform, Kubernetes manifests) follows the same bolt pattern. The verification gate for infra bolts includes `--dry-run`, plan review, and staged rollout — not just "does it compile."
+
+### Cultural Questions
+
+**Q: Our senior engineers are resistant. How do we get buy-in?**
+A: Start with Block 3 (Prerogatives). Emphasize: AI-DLC elevates senior engineers from "code writers" to "decision makers and reviewers." Their expertise is MORE valuable, not less — they're the ones who catch what AI gets wrong. Give them the Navigator role first.
+
+**Q: What if someone on the team just copies AI output without reviewing?**
+A: The Mob format structurally prevents this — the whole team sees everything. In async work (solo AI-DLC), enforce gate approvals via PR reviews with a checklist: "Did you verify the AI output against the acceptance criteria?" Build the habit in Day 0; reinforce in daily practice.
+
+**Q: How do we measure success of AI-DLC adoption?**
+A: Track these metrics over 2-3 sprints:
+- **Defect escape rate:** Defects found after merge / total defects (should decrease)
+- **Rework cycles:** Number of times a PR is sent back for changes (should decrease)
+- **Time-to-first-correct-implementation:** Time from story start to passing tests (should decrease)
+- **Team confidence:** Self-reported comfort with AI tools (survey, should increase)
+- **Gate rejection rate:** Percentage of gates that require AI revision (high is healthy — it means the team is reviewing)
+
+---
+
+## Appendix C: Readiness Assessment
+
+Use this rubric after Day 0 to assess team readiness for Day 1+ adoption.
+
+### Individual Readiness Checklist
+
+| Competency | Not Yet | Developing | Ready |
+|-----------|---------|------------|-------|
+| Can use Copilot inline suggestions (accept, reject, cycle) | ☐ | ☐ | ☐ |
+| Can use Copilot Chat with `@workspace` and `#file` context | ☐ | ☐ | ☐ |
+| Can navigate an AI session (give clear prompts, iterate) | ☐ | ☐ | ☐ |
+| Understands the difference between vibe coding and AI-DLC | ☐ | ☐ | ☐ |
+| Can articulate the three prerogatives | ☐ | ☐ | ☐ |
+| Understands gate-based approval and why it matters | ☐ | ☐ | ☐ |
+| Can identify when AI output needs correction | ☐ | ☐ | ☐ |
+| Knows the team's Software Safety Classification and its implications | ☐ | ☐ | ☐ |
+
+### Team Readiness Checklist
+
+| Competency | Not Yet | Developing | Ready |
+|-----------|---------|------------|-------|
+| Team can run a Mob session with AI as Driver | ☐ | ☐ | ☐ |
+| Team can complete Inception for a scoped feature | ☐ | ☐ | ☐ |
+| Team can complete at least one Construction bolt end-to-end | ☐ | ☐ | ☐ |
+| Team has agreed on tooling (IDE, AI assistant, extensions) | ☐ | ☐ | ☐ |
+| Team understands QMS mapping to AI-DLC gates | ☐ | ☐ | ☐ |
+| Team has identified their first real feature for AI-DLC | ☐ | ☐ | ☐ |
+| At least 2 team members are comfortable as Navigator | ☐ | ☐ | ☐ |
+
+### Readiness Levels
+
+- **All "Ready":** Proceed to Day 1 with a real feature. Full Mob AI-DLC.
+- **Mostly "Developing":** Proceed to Day 1 but use a lower-risk feature. Facilitator stays closely involved.
+- **Several "Not Yet":** Schedule a half-day follow-up session focused on the gaps before starting real work. Pair the "Not Yet" individuals with "Ready" team members.
+
+---
+
+## Appendix D: Post-Day 0 Follow-Up Cadence
+
+### Week 1: First Real Feature
+
+| Day | Activity |
+|-----|----------|
+| Day 1 | Full Mob: Inception for first real feature (2-3 hours) |
+| Day 2 | Full Mob: Construction bolts 1-3 (full day) |
+| Day 3 | Full Mob: Construction bolts 4+ or start Unit 2 |
+| Day 4 | Pair/Solo: Continue construction with async gate approvals via PRs |
+| Day 5 | Full Mob: Operations unit (deployment) + Weekly Retro |
+
+### Week 2-4: Building Muscle Memory
+
+- **Mob sessions:** At least 2-3 per week for the first month
+- **Solo AI-DLC:** Permitted for low-risk, well-understood bolts after Week 1
+- **Weekly retro:** Dedicated 30-min retro on AI-DLC process (separate from sprint retro)
+- **Skill creation:** Each team member creates at least one Skill encoding a team workflow
+- **Metrics review:** Compare Week 1 vs Week 4 on the key metrics
+
+### Month 2+: Steady State
+
+- **Mob for complex work:** Inception and high-risk bolts remain Mob activities
+- **Solo/Pair for routine bolts:** Team members run AI-DLC independently for well-understood patterns
+- **Skills library grows:** Team has 5-10 custom Skills covering their common workflows
+- **QMS evidence generation:** AI-DLC gates produce audit-ready artifacts naturally
+- **Continuous improvement:** Monthly review of AI-DLC process — what to keep, change, discard
+
+---
+
+## Appendix E: Facilitator Preparation Checklist
+
+### 2 Weeks Before Day 0
+- [ ] Confirm participant list and ensure everyone has Copilot licenses
+- [ ] Select and scope the sample feature for Block 7
+- [ ] Pre-run Block 7 yourself — ensure the AI can handle the feature with reasonable output
+- [ ] Prepare parking lot board (physical or digital)
+- [ ] Obtain Software Safety Classification documentation for the team's product
+- [ ] Review GQP-09-05 and GQP-09-55 for accurate QMS references
+
+### 1 Week Before Day 0
+- [ ] Send pre-read materials: AI-DLC SKILL.md, brief Copilot overview
+- [ ] Verify demo machine setup: VS Code, Copilot, extensions, repo cloned and building
+- [ ] Prepare backup exercises in case primary exercises don't resonate
+- [ ] Test screen sharing / projector setup if in-person
+- [ ] Prepare printed handouts: Prerogatives summary, Gate mapping table, Readiness checklist
+
+### Day Before
+- [ ] Do a dry run of Block 1 demos — ensure Copilot is responsive and producing reasonable output
+- [ ] Pre-stage the repository at a clean state (committed, tests passing, no WIP)
+- [ ] Prepare a "reset" script to quickly restore repo state between exercises
+- [ ] Charge backup laptop
+- [ ] Set up the room (if in-person): U-shape or theater seating facing one screen
+
+### Day Of — Before Start
+- [ ] Arrive 30 minutes early
+- [ ] Test all AV equipment
+- [ ] Open VS Code with demo repo, Copilot Chat panel open
+- [ ] Open parking lot (whiteboard, Miro, or shared doc)
+- [ ] Place printed materials at each seat
+- [ ] Deep breath — you're prepared
+
+---
+
+## Appendix F: Reference Materials & Further Reading
+
+### AI-DLC Core
+- AI-DLC SKILL.md (in this repository)
+- copilot-instructions.md (in this repository)
+
+### Mob Programming
+- Woody Zuill — *Mob Programming: A Whole Team Approach* (2014 Agile Conference paper)
+- Llewellyn Falco — "Strong-Style Pairing" (the principle behind Navigator/Driver)
+- Hunter Industries case study — original Mob Programming team
+
+### GitHub Copilot
+- [GitHub Copilot Documentation](https://docs.github.com/en/copilot)
+- Copilot Chat: `@workspace`, `#file`, inline chat, agent mode
+- Copilot for Business: data privacy and IP protections
+
+### Software Safety & QMS
+- IEC 62304: Medical Device Software — Software Life Cycle Processes
+- IEC 62443: Industrial Automation and Control Systems Security
+- FDA Guidance: Software as a Medical Device (SaMD)
+
+### Prompt Engineering
+- Anthropic Prompt Engineering Guide
+- OpenAI Prompt Engineering Best Practices
+- "Chain of Thought" prompting — Wei et al. (2022)

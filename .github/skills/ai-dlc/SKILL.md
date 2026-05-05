@@ -264,6 +264,12 @@ These are real issues encountered in practice and now embedded as checks:
 
 ---
 
+## Guardrails
+
+At every gate, apply the guardrail checks from the [guardrails reference](./references/guardrails.md). The essential rules (always loaded) are in `copilot-instructions.md`. The detailed checklists for security, quality, scope, and data handling are in the reference document.
+
+---
+
 ## Quick Start
 
 When the user invokes this skill, follow this sequence:

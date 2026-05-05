@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.11
 """Generate Day 0 PowerPoint presentation for AI-DLC introduction."""
 
 from pptx import Presentation
